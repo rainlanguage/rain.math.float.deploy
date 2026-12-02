@@ -5,9 +5,13 @@ pragma solidity =0.8.25;
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {LibRainDeploy} from "rain-deploy-0.1.46/src/lib/LibRainDeploy.sol";
 import {LibDecimalFloatDeploy} from "src/lib/deploy/LibDecimalFloatDeploy.sol";
-import {DecimalFloat} from "src/concrete/DecimalFloat.sol";
 
 contract LibDecimalFloatDeployTest is Test {
+    /// Read by path: importing `DecimalFloat` here drags this file, and the
+    /// `rain-deploy` it imports, into `DecimalFloat`'s via-IR compilation unit,
+    /// which changes the bytecode a full build gives it.
+    string constant DECIMAL_FLOAT_ARTIFACT = "src/concrete/DecimalFloat.sol:DecimalFloat";
+
     /// `LibRainDeploy.etchZoltuFactory` puts the factory bytecode at the
     /// deterministic factory address using `vm.etch`. No fork required —
     /// the test runs entirely in-memory, which avoids RPC-flake and the
@@ -18,7 +22,7 @@ contract LibDecimalFloatDeployTest is Test {
     }
 
     function testDeployAddress() external {
-        address deployedAddress = LibRainDeploy.deployZoltu(type(DecimalFloat).creationCode);
+        address deployedAddress = LibRainDeploy.deployZoltu(vm.getCode(DECIMAL_FLOAT_ARTIFACT));
 
         assertEq(deployedAddress, LibDecimalFloatDeploy.ZOLTU_DEPLOYED_DECIMAL_FLOAT_ADDRESS);
         assertTrue(address(deployedAddress).code.length > 0, "Deployed address has no code");
@@ -27,8 +31,8 @@ contract LibDecimalFloatDeployTest is Test {
     }
 
     function testExpectedCodeHashDecimalFloat() external {
-        DecimalFloat decimalFloat = new DecimalFloat();
+        address decimalFloat = deployCode(DECIMAL_FLOAT_ARTIFACT);
 
-        assertEq(address(decimalFloat).codehash, LibDecimalFloatDeploy.DECIMAL_FLOAT_CONTRACT_HASH);
+        assertEq(decimalFloat.codehash, LibDecimalFloatDeploy.DECIMAL_FLOAT_CONTRACT_HASH);
     }
 }
