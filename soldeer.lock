@@ -14,10 +14,10 @@ integrity = "fa706c8a7caf3426c90f75e6aafa3224b0a6c899b490800cf6944e4ec42f9344"
 
 [[dependencies]]
 name = "rain-deploy"
-version = "0.1.37"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-deploy/0_1_37_19-11-2026_14:38:26_rain.zip"
-checksum = "92a4a0ddcd914dfc45364d6522ffc7c546134d3ce451174be022ac4851d9afa0"
-integrity = "9032a7c09348bf91468509b6f2c37f8cbc75a6098b404bcee5788a840da6c6c1"
+version = "0.1.46"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-deploy/0_1_46_02-12-2026_16:45:58_rain.zip"
+checksum = "527a8d563c5b8b3350888489c3247be3e0aae0dc6b92228584aa93e6c0804d80"
+integrity = "b595b7ec302cab82a35e919e659b7755852d5770b004c54c392c075a5c75eccc"
 
 [[dependencies]]
 name = "rain-math-float"
