@@ -13,8 +13,8 @@ import {
     CREATION_CODE as DECIMAL_FLOAT_CREATION_CODE_CANDIDATE,
     RUNTIME_CODE as DECIMAL_FLOAT_RUNTIME_CODE_CANDIDATE
 } from "../generated/candidate/DecimalFloat.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.37/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.37/src/lib/LibRainDeployZoltuMechanism.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.47/src/lib/LibRainDeployDeclaration.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.47/src/lib/LibRainDeployZoltuMechanism.sol";
 import {LibDecimalFloatDeploy} from "../lib/deploy/LibDecimalFloatDeploy.sol";
 import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
 
@@ -34,7 +34,7 @@ import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
 /// process is the product.
 abstract contract DecimalFloatDeploySuites is RainDeploySuitesBase {
     /// @inheritdoc RainDeploySuitesBase
-    function declaration() internal pure override returns (DeployDeclaration memory) {
+    function declaration() internal view override returns (DeployDeclaration memory) {
         DeployDeclaration memory declared;
         LibRainDeployDeclaration.extend(declared);
         LibRainDeployZoltuMechanism.extend(declared);
