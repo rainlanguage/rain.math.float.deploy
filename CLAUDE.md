@@ -42,8 +42,9 @@ generated deploy records and the deploy scripts + tests. The pure math
 
 ## Release / deploy shape
 
-- The on-chain deploy is a human-dispatched `Manual sol artifacts` run, BEFORE
-  tagging, never on merge: `decimal-float`.
+- The on-chain deploy is a human-dispatched `Manual sol artifacts` run of a
+  frozen `decimal-float@<tag>`, after the release-cut PR merges and before
+  tagging, never on merge.
 - A manual `sol-v*` tag is the sole Soldeer release trigger
   (`rainix-tag-release`); the Rust crates + npm wrapper publish on merge instead
   (`crate-npm-release.yaml`). See README.md.

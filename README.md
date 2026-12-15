@@ -19,8 +19,8 @@ that need the deployed address, codehash or the deploy pins
 - `src/concrete/DecimalFloat.sol` — the deployed contract. Wraps the library; it
   reads no other contract.
 - `src/abstract/DecimalFloatDeploySuites.sol` — everything this repo deploys,
-  declared once: the `decimal-float` candidate suite that `script/Build.sol`,
-  `script/Deploy.sol` and the deploy tests all bind to.
+  declared once: the frozen `decimal-float@<tag>` releases that
+  `script/Deploy.sol` and the deploy tests bind to.
 - `src/generated/candidate/DecimalFloat.sol` — the rolling deploy record
   (address, codehash, creation and runtime bytecode), rewritten from what source
   compiles to by `script/Build.sol` and currency-checked by CI. A release cut
@@ -32,8 +32,8 @@ that need the deployed address, codehash or the deploy pins
   — the generated record of every released suite, including the
   `log-tables@<tag>` data contracts that releases 0.1.1 to 0.1.3 froze and their
   `DecimalFloat` depends on. NEVER edit by hand.
-- `script/Deploy.sol` — deploys the `decimal-float` suite via the Zoltu
-  deterministic deployer.
+- `script/Deploy.sol` — deploys a frozen `decimal-float@<tag>` suite via the
+  Zoltu deterministic deployer.
 
 ## Conventions
 
@@ -48,18 +48,19 @@ that need the deployed address, codehash or the deploy pins
 
 Releases are manual `sol-v*` tags, never merges.
 
-The on-chain deploy comes first and is human-dispatched: the
-`Manual sol artifacts` workflow runs `script/Deploy.sol` for the `decimal-float`
-suite. Where the addresses already exist (deterministic Zoltu), a deploy attests
-existing code rather than deploying fresh.
-
-Cutting the release is then a PR that runs
+Cutting the release is a PR that runs
 `forge script ./script/Build.sol --sig 'cutRelease()'` + `forge fmt`, freezing
 the candidate snapshot into `src/generated/<tag>/` and regenerating the
-released-suites libs, with `[external.package].version` naming that tag. After
-merge, pushing the `sol-v*` tag runs `rainix-tag-release`
-(`package-release.yaml`), which re-runs the non-freezing build, requires a clean
-tree with the frozen snapshot byte-identical to the candidate, verifies the live
-chains against the record and publishes `rain-math-float-deploy` to Soldeer.
+released-suites libs, with `[external.package].version` naming that tag and a
+`decimal-float@<tag>` option added to `Manual sol artifacts`.
+
+After merge, the on-chain deploy is human-dispatched: the `Manual sol artifacts`
+workflow runs `script/Deploy.sol` for the frozen `decimal-float@<tag>` suite.
+Where the addresses already exist (deterministic Zoltu), a deploy attests
+existing code rather than deploying fresh. Pushing the `sol-v*` tag then runs
+`rainix-tag-release` (`package-release.yaml`), which re-runs the non-freezing
+build, requires a clean tree with the frozen snapshot byte-identical to the
+candidate, verifies the live chains against the record and publishes
+`rain-math-float-deploy` to Soldeer.
 
 See rainlanguage/rain.factory#46 for the library/deploy split rationale.
