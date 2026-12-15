@@ -3,13 +3,13 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeployDependency, LibRainDeploy} from "rain-deploy-0.1.61/src/lib/LibRainDeploy.sol";
+import {LibRainDeploy, NetworkDependency} from "rain-deploy-0.1.61/src/lib/LibRainDeploy.sol";
 import {
     BYTECODE_HASH as DECIMAL_FLOAT_BYTECODE_HASH,
     DEPLOYED_ADDRESS as DECIMAL_FLOAT_DEPLOYED_ADDRESS,
     CREATION_CODE as DECIMAL_FLOAT_CREATION_CODE,
     RUNTIME_CODE as DECIMAL_FLOAT_RUNTIME_CODE,
-    DEPENDENCIES as DECIMAL_FLOAT_DEPENDENCIES
+    DEPENDENCY_HASHES as DECIMAL_FLOAT_DEPENDENCY_HASHES
 } from "src/generated/candidate/DecimalFloat.sol";
 import {LibDecimalFloatDeploy} from "src/lib/deploy/LibDecimalFloatDeploy.sol";
 
@@ -74,7 +74,7 @@ contract LibDecimalFloatDeployCandidateTest is Test {
     /// network before it can be broadcast there and the recorded dependency
     /// list is empty.
     function testDecimalFloatCandidateHasNoDependencies() external pure {
-        DeployDependency[] memory dependencies = abi.decode(DECIMAL_FLOAT_DEPENDENCIES, (DeployDependency[]));
+        NetworkDependency[] memory dependencies = LibRainDeploy.decodedDependencyHashes(DECIMAL_FLOAT_DEPENDENCY_HASHES);
         assertEq(dependencies.length, 0, "decimal float candidate records unexpected deploy dependencies");
     }
 }
