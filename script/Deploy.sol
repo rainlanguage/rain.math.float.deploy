@@ -7,5 +7,5 @@ import {DecimalFloatDeploySuites} from "../src/abstract/DecimalFloatDeploySuites
 
 /// @title Deploy
 /// @notice The declaration plus `RainDeployBroadcast`; the `Manual sol
-/// artifacts` workflow dispatches a frozen `decimal-float@<tag>` release.
+/// artifacts` workflow dispatches a frozen `decimal-float` release.
 contract Deploy is DecimalFloatDeploySuites, RainDeployBroadcast {}
