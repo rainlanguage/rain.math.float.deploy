@@ -33,7 +33,7 @@ generated deploy records and the deploy scripts + tests. The pure math
   `script/Build.sol` and currency-checked by CI;
   `src/lib/deploy/LibDecimalFloatDeploy.sol` aliases it. `src/generated/<tag>/`
   snapshots are frozen: a release only ADDS one. Never hand-edit generated files
-  (`src/generated/`, `src/lib/Lib*Released*.sol`).
+  (`src/generated/`).
 - `[external.package].version` moves only in a release cut, in lockstep with the
   frozen `src/generated/<tag>/` snapshot; a normal PR never bumps it.
 - `rain-math-float` >= 0.2.45 has no log tables. `DecimalFloat` depends on

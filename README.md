@@ -28,10 +28,10 @@ that need the deployed address, codehash or the deploy pins
 - `src/lib/deploy/LibDecimalFloatDeploy.sol` — the stable import path over the
   candidate pins (the `ZOLTU_DEPLOYED_*` addresses + codehashes are aliases of
   the generated constants).
-- `src/lib/LibReleasedSuites.sol` (+ the per-contract `Lib*Released.sol`) — the
-  generated record of every released suite, including the `log-tables@<tag>`
-  data contracts that releases 0.1.1 to 0.1.3 froze and their `DecimalFloat`
-  depends on. NEVER edit by hand.
+- `src/generated/LibReleasedSuites.sol` (+ the per-contract `Lib*Released.sol`)
+  — the generated record of every released suite, including the
+  `log-tables@<tag>` data contracts that releases 0.1.1 to 0.1.3 froze and their
+  `DecimalFloat` depends on. NEVER edit by hand.
 - `script/Deploy.sol` — deploys the `decimal-float` suite via the Zoltu
   deterministic deployer.
 

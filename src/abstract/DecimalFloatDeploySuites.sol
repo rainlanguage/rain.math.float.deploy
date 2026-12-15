@@ -6,7 +6,7 @@ import {DeployDeclaration, DeploySuite, NetworkDependency, RainDeploySuitesBase}
 import {LibLazyBytes} from "rain-deploy-0.1.61/src/lib/LibLazyBytes.sol";
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.61/src/lib/LibRainDeployDeclaration.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.61/src/lib/LibRainDeployZoltuMechanism.sol";
-import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
+import {LibReleasedSuites} from "../generated/LibReleasedSuites.sol";
 
 /// @title DecimalFloatDeploySuites
 /// @notice Everything this repo deploys, declared ONCE: the released suites
