@@ -76,13 +76,14 @@ runs = 2048
 # `rain-math-float` (`LibParseDecimalFloat` → `rain-string`, `rain-solmem`).
 [dependencies]
 forge-std = "1.17.0"
-"rain-string" = "0.3.11"
+"rain-string" = "0.3.12"
 "rain-solmem" = "0.1.28"
-"rain-deploy" = "0.1.47"
+"rain-deploy" = "0.1.61"
 "rain-sol-codegen" = "0.1.39"
-"rain-math-float" = "0.3.13"
+"rain-math-float" = "0.3.14"
 "rain-metadata" = "0.1.46"
 "@openzeppelin-contracts" = "5.7.0"
+rain-extrospection = "0.1.33"
 
 [soldeer]
 recursive_deps = false

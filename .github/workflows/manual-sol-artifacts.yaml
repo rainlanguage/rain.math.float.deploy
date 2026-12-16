@@ -1,6 +1,6 @@
 name: Manual sol artifacts
 # The on-chain deploy, human-dispatched, run BEFORE tagging a release. Deploys
-# the DecimalFloat concrete, or a frozen release onto a newly supported network.
+# a frozen release onto a newly supported network.
 # Never broadcasts on merge.
 #
 # The `suite` input below is passed as DEPLOYMENT_SUITE. `script/Deploy.sol`
@@ -18,14 +18,10 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: "The suite to deploy"
+        description: "The frozen release (`decimal-float@<tag>` or `log-tables@<tag>`) to deploy."
         required: true
         type: choice
         options:
-          - decimal-float
-          # Frozen releases: what a newly supported network needs, so the
-          # addresses every consumer pins land there (the bare keys above
-          # deploy current source, which has moved since these were cut).
           - log-tables@0_1_1
           - log-tables@0_1_2
           - log-tables@0_1_3

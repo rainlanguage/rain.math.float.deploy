@@ -2,30 +2,20 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity ^0.8.25;
 
-import {
-    DeployCandidate,
-    DeployDeclaration,
-    DeployDependency,
-    DeploySuite,
-    RainDeploySuitesBase
-} from "./RainDeploySuitesBase.sol";
-import {
-    CREATION_CODE as DECIMAL_FLOAT_CREATION_CODE_CANDIDATE,
-    RUNTIME_CODE as DECIMAL_FLOAT_RUNTIME_CODE_CANDIDATE
-} from "../generated/candidate/DecimalFloat.sol";
-import {LibRainDeployDeclaration} from "rain-deploy-0.1.47/src/lib/LibRainDeployDeclaration.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.47/src/lib/LibRainDeployZoltuMechanism.sol";
-import {LibDecimalFloatDeploy} from "../lib/deploy/LibDecimalFloatDeploy.sol";
-import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
+import {DeployDeclaration, DeploySuite, NetworkDependency, RainDeploySuitesBase} from "./RainDeploySuitesBase.sol";
+import {LibLazyBytes} from "rain-deploy-0.1.61/src/lib/LibLazyBytes.sol";
+import {LibRainDeployDeclaration} from "rain-deploy-0.1.61/src/lib/LibRainDeployDeclaration.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.61/src/lib/LibRainDeployZoltuMechanism.sol";
+import {LibReleasedSuites} from "../generated/LibReleasedSuites.sol";
 
 /// @title DecimalFloatDeploySuites
-/// @notice Everything this repo deploys, declared ONCE: the hand-written
-/// `decimal-float` candidate below — the key `Manual sol artifacts`
-/// dispatches — and the released side read from the generated
-/// `LibReleasedSuites`, which `script/Build.sol` emits from the frozen record.
+/// @notice Everything this repo deploys, declared ONCE: the released suites
+/// read from the generated `LibReleasedSuites`, which `script/Build.sol` emits
+/// from the frozen record. `script/Build.sol` declares the `decimal-float`
+/// contract it snapshots.
 ///
 /// The released side includes the released `log-tables` suites frozen by the
-/// releases that shipped them. No candidate declares log tables: the current
+/// releases that shipped them. No new release declares log tables: the current
 /// `rain-math-float` computes logarithms without them, so a new release
 /// freezes `DecimalFloat` alone.
 ///
@@ -33,43 +23,21 @@ import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
 /// `test/` from the published package, and in a deploy repo the deployment
 /// process is the product.
 abstract contract DecimalFloatDeploySuites is RainDeploySuitesBase {
+    /// The suite key every `DecimalFloat` release is cut under.
+    string constant DECIMAL_FLOAT_SUITE = "decimal-float";
+
+    /// The artifact every `DecimalFloat` release is compiled from.
+    string constant DECIMAL_FLOAT_ARTIFACT_PATH = "src/concrete/DecimalFloat.sol:DecimalFloat";
+
     /// @inheritdoc RainDeploySuitesBase
     function declaration() internal view override returns (DeployDeclaration memory) {
         DeployDeclaration memory declared;
         LibRainDeployDeclaration.extend(declared);
         LibRainDeployZoltuMechanism.extend(declared);
-        LibRainDeployDeclaration.addReleased(declared, LibReleasedSuites.releasedSuites());
-        DeployCandidate[] memory candidates = new DeployCandidate[](1);
-        candidates[0] = decimalFloatCandidate();
-        LibRainDeployDeclaration.addCandidates(declared, candidates);
+        LibRainDeployDeclaration.addReleased(
+            declared, LibReleasedSuites.releasedSuites(LibRainDeployDeclaration.everyNetwork(declared))
+        );
         return declared;
-    }
-
-    /// This repo's rolling `DecimalFloat` candidate. Named rather than reached
-    /// by index into `declaration().candidates`, because `script/Build.sol` emits the
-    /// released-suites lib from THIS candidate specifically, and naming it
-    /// keeps the suite key, the artifact path and the dependency list spelled
-    /// once.
-    ///
-    /// `DecimalFloat` reads no other contract, so it has no dependency that
-    /// must already be deployed.
-    /// @return The candidate.
-    function decimalFloatCandidate() internal pure returns (DeployCandidate memory) {
-        return DeployCandidate({
-            snapshot: DeploySuite({
-                suite: "decimal-float",
-                creationCode: DECIMAL_FLOAT_CREATION_CODE_CANDIDATE,
-                storedDeployedAddress: LibDecimalFloatDeploy.ZOLTU_DEPLOYED_DECIMAL_FLOAT_ADDRESS,
-                storedBytecodeHash: LibDecimalFloatDeploy.DECIMAL_FLOAT_CONTRACT_HASH,
-                storedRuntimeCode: DECIMAL_FLOAT_RUNTIME_CODE_CANDIDATE,
-                artifactPath: "src/concrete/DecimalFloat.sol:DecimalFloat",
-                dependencies: new DeployDependency[](0),
-                mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
-                networks: new string[](0),
-                describedByMeta: ""
-            }),
-            unanchorableReason: ""
-        });
     }
 
     /// The template the released `log-tables` entries take their key and
@@ -83,15 +51,15 @@ abstract contract DecimalFloatDeploySuites is RainDeploySuitesBase {
     function releasedLogTablesTemplate() internal pure returns (DeploySuite memory) {
         return DeploySuite({
             suite: "log-tables",
-            creationCode: "",
+            creationCode: LibLazyBytes.empty(),
             storedDeployedAddress: address(0),
             storedBytecodeHash: bytes32(0),
-            storedRuntimeCode: "",
+            storedRuntimeCode: LibLazyBytes.empty(),
             artifactPath: "src/generated/LogTables.bytes.sol:LogTables",
-            dependencies: new DeployDependency[](0),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LibLazyBytes.inlined(new NetworkDependency[](0)),
+            mechanismData: LibLazyBytes.inlined(LibRainDeployZoltuMechanism.mechanismData()),
             networks: new string[](0),
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
     }
 }

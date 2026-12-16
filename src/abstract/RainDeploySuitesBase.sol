@@ -9,9 +9,10 @@ pragma solidity ^0.8.25;
 // remappings — so this file makes the path resolve, and holds the one local
 // spelling of the package path.
 import {
-    DeployCandidate,
     DeployDeclaration,
     DeployDependency,
     DeploySuite,
+    NetworkDependency,
     RainDeploySuitesBase
-} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
+} from "rain-deploy-0.1.61/src/abstract/RainDeploySuitesBase.sol";
+import {LazyBytes, LazyDependencies, LibLazyBytes} from "rain-deploy-0.1.61/src/lib/LibLazyBytes.sol";
