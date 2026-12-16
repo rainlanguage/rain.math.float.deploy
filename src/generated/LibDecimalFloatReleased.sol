@@ -120,6 +120,14 @@ import {
     DEPENDENCIES as DecimalFloat_0_1_13_DEPENDENCIES
 } from "./0_1_13/DecimalFloat.sol";
 
+import {
+    DEPLOYED_ADDRESS as DecimalFloat_0_1_14_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as DecimalFloat_0_1_14_BYTECODE_HASH,
+    CREATION_CODE as DecimalFloat_0_1_14_CREATION_CODE,
+    RUNTIME_CODE as DecimalFloat_0_1_14_RUNTIME_CODE,
+    DEPENDENCY_HASHES as DecimalFloat_0_1_14_DEPENDENCY_HASHES
+} from "./0_1_14/DecimalFloat.sol";
+
 /// @title LibDecimalFloatReleased
 /// @notice Every frozen release of `DecimalFloat`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -141,7 +149,7 @@ library LibDecimalFloatReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](13);
+        DeploySuite[] memory suites = new DeploySuite[](14);
         suites[0] = DeploySuite({
             suite: "decimal-float@0_1_1",
             creationCode: LazyBytes(creationCode, 0),
@@ -298,6 +306,18 @@ library LibDecimalFloatReleased {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[13] = DeploySuite({
+            suite: "decimal-float@0_1_14",
+            creationCode: LazyBytes(creationCode, 13),
+            storedDeployedAddress: DecimalFloat_0_1_14_DEPLOYED_ADDRESS,
+            storedBytecodeHash: DecimalFloat_0_1_14_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 13),
+            artifactPath: "src/concrete/DecimalFloat.sol:DecimalFloat",
+            dependencies: LazyDependencies(dependencies, 13),
+            mechanismData: LazyBytes(mechanismData, 13),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -315,6 +335,7 @@ library LibDecimalFloatReleased {
         if (i == 10) return DecimalFloat_0_1_11_CREATION_CODE;
         if (i == 11) return DecimalFloat_0_1_12_CREATION_CODE;
         if (i == 12) return DecimalFloat_0_1_13_CREATION_CODE;
+        if (i == 13) return DecimalFloat_0_1_14_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -332,6 +353,7 @@ library LibDecimalFloatReleased {
         if (i == 10) return DecimalFloat_0_1_11_RUNTIME_CODE;
         if (i == 11) return DecimalFloat_0_1_12_RUNTIME_CODE;
         if (i == 12) return DecimalFloat_0_1_13_RUNTIME_CODE;
+        if (i == 13) return DecimalFloat_0_1_14_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -349,6 +371,7 @@ library LibDecimalFloatReleased {
         if (i == 10) return LibRainDeploy.decodedDependencies(DecimalFloat_0_1_11_DEPENDENCIES);
         if (i == 11) return LibRainDeploy.decodedDependencies(DecimalFloat_0_1_12_DEPENDENCIES);
         if (i == 12) return LibRainDeploy.decodedDependencies(DecimalFloat_0_1_13_DEPENDENCIES);
+        if (i == 13) return LibRainDeploy.decodedDependencyHashes(DecimalFloat_0_1_14_DEPENDENCY_HASHES);
         revert LazyKeyOutOfRange(i);
     }
 
@@ -366,6 +389,7 @@ library LibDecimalFloatReleased {
         if (i == 10) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 11) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 12) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 13) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 

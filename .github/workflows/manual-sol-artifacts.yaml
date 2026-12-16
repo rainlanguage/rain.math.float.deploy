@@ -38,6 +38,7 @@ on:
           - decimal-float@0_1_11
           - decimal-float@0_1_12
           - decimal-float@0_1_13
+          - decimal-float@0_1_14
 jobs:
   deploy:
     uses: rainlanguage/rainix/.github/workflows/rainix-manual-sol-artifacts.yaml@main
